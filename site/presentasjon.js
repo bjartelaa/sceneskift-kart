@@ -94,11 +94,12 @@
     svg.appendChild(lag("text", { class: "etikett", x: sx(ramme) + 12, y: P.y1 + 24, style: "fill: var(--minus)" }, `Rammen, ${kr(ramme)}`));
     svg.appendChild(lag("text", { class: "tittel-akse", x: (P.x1 + P.x2) / 2, y: P.y2 + 68, "text-anchor": "middle" }, "Finansieringsbehov, kr"));
     svg.appendChild(lag("text", { class: "tittel-akse", x: P.x1, y: P.y1 - 30, "text-anchor": "middle" }, "Nåverdi, kr"));
-    // Stiplede hjelpelinjer fra hver prikk til aksene, så man ser hvor nåverdien og behovet treffer
+    // Stiplet hjelpelinje fra hver prikk bort til y-aksen, så man ser hvor nåverdien treffer
+    // (bare y-aksen, tilbakemelding nr 41)
     const hjelp = handlinger.map(() => {
-      const v = lag("line", { class: "hjelpelinje" }), hz = lag("line", { class: "hjelpelinje" });
-      svg.append(v, hz);
-      return { v, hz };
+      const hz = lag("line", { class: "hjelpelinje" });
+      svg.append(hz);
+      return hz;
     });
     const punkter = handlinger.map(h => {
       const g = lag("g", { class: "punkt", tabindex: 0, role: "button", "aria-label": navn[h.id] });
@@ -157,9 +158,7 @@
         const x = sx(h.behov[i]), y = sy(h.nv[i]);
         g.style.transform = `translate(${x}px, ${y}px)`;
         g.classList.toggle("over", h.behov[i] > ramme);
-        const { v, hz } = hjelp[j];
-        for (const [l, a] of [[v, { x1: x, x2: x, y1: y, y2: P.y2 }], [hz, { x1: P.x1, x2: x, y1: y, y2: y }]])
-          for (const [k, val] of Object.entries(a)) l.setAttribute(k, val);
+        for (const [k, val] of Object.entries({ x1: P.x1, x2: x, y1: y, y2: y })) hjelp[j].setAttribute(k, val);
       });
       visValg(scenarioer[i], handlinger.map(h => ({ id: h.id, nv: h.nv[i], behov: h.behov[i] })));
       oppsummering.textContent = oppsummer(scenarioer[i], handlinger.filter(h => h.id !== "avstå").map(h => ({ id: h.id, nv: h.nv[i], behov: h.behov[i] })));
