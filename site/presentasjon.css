@@ -531,6 +531,9 @@ body:not(.vis-forklaring) .tur .tk-liten { display: none !important; }
 }
 .til-konsertplan:hover, .til-konsertplan:focus-visible { background: #000; }
 .til-konsertplan::after { content: " →"; }
+.slutt-knapper { display: flex; gap: 28px; margin: 34px 0 0 6px; }
+.slutt-knapper .til-konsertplan { margin-left: 0; font-size: 24px; }
+.slutt-knapper .til-konsertplan + .til-konsertplan { transform: rotate(1deg); }
 @media (prefers-reduced-motion: reduce) { .stempel, .diagram .tips { transition: none; } .billetter.blandet .stempel.sal-a { animation: none; } }
 
 /* Modellen: kjeden er stor nok til å leses fra salen */
