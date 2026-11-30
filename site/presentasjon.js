@@ -464,7 +464,11 @@
     if (tast(e.key)) e.preventDefault();
   });
   // Tavla i rammen sender piltastene videre hit
-  addEventListener("message", e => { if (e.data && e.data.tast) tast(e.data.tast); });
+  addEventListener("message", e => {
+    if (!e.data || !e.data.tast) return;
+    if (e.data.tast === "f" || e.data.tast === "F") fullskjerm();
+    else tast(e.data.tast);
+  });
 
   function tilpass() {
     const s = Math.min(innerWidth / W, innerHeight / H);

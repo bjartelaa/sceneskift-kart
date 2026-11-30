@@ -191,13 +191,27 @@
     }
     return [x1, y1, x2, y2];
   }
+  // Rammen rundt alt på tavla: tittel, forklaring, kolonnenavn og lapper. Forklaringen går under 940, så
+  // hele-kartet-visningen må regne med den, ellers kuttes bunnen på brede skjermer (16:9)
+  function innholdsramme() {
+    let [x1, y1, x2, y2] = boks(alleIds());
+    x1 = Math.min(x1, 0); y1 = Math.min(y1, 0); x2 = Math.max(x2, W); y2 = Math.max(y2, H);
+    for (const c of tavle.children) {
+      if (c === svg || c.classList.contains("lapp")) continue;
+      x2 = Math.max(x2, c.offsetLeft + c.offsetWidth);
+      y2 = Math.max(y2, c.offsetTop + c.offsetHeight);
+    }
+    const marg = 20;
+    return [x1, y1, x2 + marg, y2 + marg];
+  }
   function tilpass(fokusIds) {
     const smal = innerWidth <= 760 && !document.body.classList.contains("tur-modus");
     const w = scene.clientWidth, h = scene.clientHeight;
-    const hele = Math.min(w / W, h / H);
+    const [rx1, ry1, rx2, ry2] = innholdsramme();
+    const hele = Math.min(w / (rx2 - rx1), h / (ry2 - ry1));
     let s, ox, oy;
     if (smal) {
-      s = Math.max(h / H, 0.42); ox = 0; oy = 0;
+      s = Math.max(h / (ry2 - ry1), 0.42); ox = 0; oy = 0;
     } else if (fokusIds && fokusIds.length) {
       const [x1, y1, x2, y2] = boks(fokusIds);
       const pad = 50;
@@ -209,11 +223,13 @@
       if (W * s < w) ox = (w - W * s) / 2;
       if (H * s < h) oy = (h - H * s) / 2;
     } else {
-      s = hele; ox = (w - W * s) / 2; oy = (h - H * s) / 2;
+      s = hele;
+      ox = (w - (rx2 - rx1) * s) / 2 - rx1 * s;
+      oy = (h - (ry2 - ry1) * s) / 2 - ry1 * s;
     }
-tavle.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
-    sizer.style.width = W * s + "px";
-    sizer.style.height = H * s + "px";
+    tavle.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
+    sizer.style.width = rx2 * s + "px";
+    sizer.style.height = ry2 * s + "px";
   }
   let fokusIds = null;
 
@@ -491,11 +507,36 @@ tavle.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
   document.getElementById("lukk").addEventListener("click", nullstill);
   scene.addEventListener("click", e => { if (valgt && !e.target.closest(".lapp")) nullstill(); });
   addEventListener("keydown", e => { if (e.key === "Escape" && valgt) nullstill(); });
+
+  // Fullskjerm: knappen øverst til høyre eller F (som i presentasjonen og Konsertplan). Esc avslutter (nettleseren gjør det selv)
+  const fullKnapp = document.getElementById("fullskjerm-knapp");
+  const iFullskjerm = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function fullskjerm() {
+    const d = document.documentElement;
+    if (iFullskjerm()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (d.requestFullscreen || d.webkitRequestFullscreen).call(d);
+  }
+  function visFullskjerm() {
+    const paa = !!iFullskjerm();
+    document.body.classList.toggle("fullskjerm", paa);
+    fullKnapp.textContent = paa ? "Avslutt fullskjerm" : "Fullskjerm";
+  }
+  const kanFullskjerm = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  if (!kanFullskjerm) fullKnapp.hidden = true;
+  fullKnapp.addEventListener("click", e => { fullskjerm(); e.currentTarget.blur(); });
+  document.addEventListener("fullscreenchange", visFullskjerm);
+  document.addEventListener("webkitfullscreenchange", visFullskjerm);
+  // Inne i presentasjonen sendes F videre (se under), ellers styrer tavla fullskjerm selv
+  if (window.parent === window) addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || !kanFullskjerm) return;
+    if (e.key === "F" || e.key === "f") { e.preventDefault(); fullskjerm(); }
+  });
   addEventListener("resize", () => tilpass(fokusIds));
   // Inne i presentasjonen: send blatastene videre så piltastene virker selv om tavla har fokus
   if (window.parent !== window) {
     addEventListener("keydown", e => {
-      if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp"].includes(e.key)) window.parent.postMessage({ tast: e.key }, "*");
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp", "f", "F"].includes(e.key)) window.parent.postMessage({ tast: e.key }, "*");
     });
   }
 

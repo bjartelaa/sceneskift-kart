@@ -223,10 +223,17 @@ body {
 .farger i { width: 8px; height: 18px; background: var(--c); transform: rotate(4deg); }
 .forklaring-tekst { margin: 0 0 6px; color: var(--blekk-svak); }
 
-.til-presentasjon {
+/* Øverst til høyre: fullskjerm og tilbake til presentasjonen */
+.hjorne {
   position: absolute;
   right: 20px; top: 16px;
   z-index: 5;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.tur-modus .hjorne { display: none; }
+.til-presentasjon {
   padding: 6px 12px 5px;
   background: var(--papir);
   box-shadow: 0 0 0 1px var(--strek);
@@ -234,7 +241,20 @@ body {
   color: var(--blekk);
   text-underline-offset: 3px;
 }
-.tur-modus .til-presentasjon { display: none; }
+.fullskjerm-knapp {
+  padding: 7px 12px 6px;
+  border: 0;
+  background: rgba(29, 36, 51, .07);
+  color: var(--blekk-svak);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.fullskjerm-knapp:hover, .fullskjerm-knapp:focus-visible { background: rgba(29, 36, 51, .16); color: var(--blekk); }
+.fullskjerm-knapp:focus-visible { outline: 2px solid var(--blekk); outline-offset: 2px; }
+/* I fullskjerm er knappen nesten usynlig til man holder over den */
+.fullskjerm .fullskjerm-knapp { opacity: 0; transition: opacity .2s; }
+.fullskjerm .fullskjerm-knapp:hover, .fullskjerm .fullskjerm-knapp:focus-visible { opacity: 1; }
 
 /* Panelet */
 .ark-panel {
