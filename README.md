@@ -13,7 +13,7 @@ Presentasjonen på nett: https://bjartelaa.github.io/sceneskift-kart/site/ og ta
 - Lerretet er 1600 × 900 og skaleres til skjermen. På andre skjermformater strekkes bakgrunnene ut over kanten, så det blir ingen striper.
 - `site/tavla.html`: tavla alene. Direkte lenke til en lapp: `tavla.html#konserter`, `#nv`, `#salg` osv. Panelet viser «Hva vi har gjort» med tabellene fra arbeidsboka for hver lapp.
 
-Presentasjonen åpner tavla og Konsertplan i samme fane med `?fra=presentasjon`. «Til presentasjonen» på tavla går tilbake til samme side og steg. Konsertplan åpnes fra Blanding med `&tilbake=slutt`, så «Tilbake til presentasjonen» går rett til avslutningen. Konsertplan må ligge ved siden av dette repoet (`~/Documents/konsertplan`).
+Presentasjonen åpner tavla og Konsertplan i samme fane med `?fra=presentasjon`. «Til presentasjonen» på tavla går tilbake til samme side og steg. Konsertplan åpnes fra Blanding med `&tilbake=slutt`, så «Tilbake til presentasjonen» går rett til avslutningen. Avslutningen («Takk for oss») har to knapper til spørsmålsrunden: «Åpne Konsertplan» (Anbefaling, også med `&tilbake=slutt`) og «Åpne modellkartet» (tavla). Begge leder tilbake til avslutningen. Konsertplan må ligge ved siden av dette repoet (`~/Documents/konsertplan`).
 
 Siden trenger ikke nett: fonter, bilder og data ligger i mappa.
 
