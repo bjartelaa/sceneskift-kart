@@ -27,7 +27,7 @@ window.DETALJER = (() => {
   const AV = D.avstemming.rader;           // kolonne 6 betalte (ordrer), 9 betalte (gebyr / 10), 12 avvik billetter, 15 status
   const KS = D.kontantstrom.rader;         // kolonne 2 faktor; A 3 til 9, B 10 til 16, C 17 til 23
   const ksKol = { A: 3, B: 10, C: 17 };    // første kolonne for hver avtale: inn, pakke, publikum, leie, netto, saldo, nåverdi
-  const mndKort = m => (m.startsWith("Før") ? "t0" : m.slice(0, 3));
+  const mndKort = m => (m.startsWith("Før") ? "Start" : m.slice(0, 3)); // nr 44: «Start» i stedet for t0
   const nvTab = node("nv").scenarioer, bhTab = node("behov").scenarioer;
 
   // Byggeklosser
@@ -135,7 +135,7 @@ window.DETALJER = (() => {
   // Ett kort per sal, brukt både alene (lappen for salen) og samlet
   const salRegler = {
     A: () => [`${verdi("avtale_a", "plasser_A")} plasser`, `${kr(verdi("avtale_a", "leie_A"))} per konsert`, "betales i konsertmåneden"],
-    B: () => [`${verdi("avtale_b", "plasser_B")} plasser`, `${kr(verdi("avtale_b", "B_sesongleie"))} sesongleie + ${kr(verdi("avtale_b", "B_tilpasning"))} tilpasning`, "halvparten ved t0, resten i mars"],
+    B: () => [`${verdi("avtale_b", "plasser_B")} plasser`, `${kr(verdi("avtale_b", "B_sesongleie"))} sesongleie + ${kr(verdi("avtale_b", "B_tilpasning"))} tilpasning`, "halvparten før januar, resten i mars"],
     C: () => [`${verdi("avtale_c", "plasser_C")} plasser`, `${pst(verdi("avtale_c", "C_andel"))} av oppgjøret, minst ${kr(verdi("avtale_c", "C_min"))}`, "betales måneden etter"],
   };
   function salKort(a) {
@@ -275,7 +275,7 @@ window.DETALJER = (() => {
       ])),
     },
     finans: {
-      gjort: ["Renten diskonterer betalingene til t0. Rammen er det Maja kan ligge ute med."],
+      gjort: ["Renten diskonterer betalingene til start (t0). Rammen er det Maja kan ligge ute med."],
       kort: () => kort(linjer([
         [pst(verdi("finans", "realrente")), `realrente per år, ${pst(Math.pow(1 + verdi("finans", "realrente"), 1 / 12) - 1, 3)} per måned`],
         [kr(rammeKr), "startfinansiering, ikke avklart"],
@@ -309,7 +309,7 @@ window.DETALJER = (() => {
       },
     },
     kontantstrom: {
-      gjort: ["Betalingene fra alle tolv konsertene lagt i riktig måned, fra t0 til juli. Saldoen er summen så langt.",
+      gjort: ["Betalingene fra alle tolv konsertene lagt i riktig måned, fra start (før januar) til juli. Saldoen er summen så langt.",
         "Billettpengene kommer måneden etter, pakken går ut før. Derfor går saldoen ned først.",
         "Månedsslutt skjuler forfall inne i måneden.",
         "Lån ut over rammen (rad 33 til 48): det saldoen ligger under rammen, som kassekreditt, med rente per måned og nåverdi etter rente. For B: 66 100 kr, 1 559 kr i rente, 199 846 kr etter rente."],
@@ -324,11 +324,11 @@ window.DETALJER = (() => {
         const rad = html("div", stablet ? "tk-stablet" : "tk-side-om-side");
         if (stablet) rad.append(saldoFigur(true), tab);
         else rad.append(tab, saldoFigur());
-        return kort(rad, liten(`B betaler ${kr(-KS[0][ksKol.B + 4])} ved t0 og er lavest i mars. Uthevet: laveste saldo for hver sal.`));
+        return kort(rad, liten(`B betaler ${kr(-KS[0][ksKol.B + 4])} ved start (før januar) og er lavest i mars. Uthevet: laveste saldo for hver sal.`));
       },
     },
     nv: {
-      gjort: ["Hver måneds netto diskontert til t0 med faktoren 1 / 1,04^(t/12).",
+      gjort: ["Hver måneds netto diskontert til start (t0) med faktoren 1 / 1,04^(t/12).",
         "Nåverdien er litt lavere enn summen fordi pengene kommer senere."],
       kort: () => {
         const c = ksKol.C;

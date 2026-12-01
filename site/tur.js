@@ -37,7 +37,7 @@ window.TUR = (() => {
     const y0 = sy(0);
     saldo.forEach((v, i) => {
       svg.appendChild(lag("rect", { class: i === iLav ? "lav" : v < 0 ? "neg" : "pos", x: i * bredde + 6, width: bredde - 12, y: Math.min(sy(v), y0), height: Math.abs(sy(v) - y0) }));
-      svg.appendChild(lag("text", { x: i * bredde + bredde / 2, y: H + 18, "text-anchor": "middle" }, mnd[i].startsWith("Før") ? "t0" : mnd[i].slice(0, 3)));
+      svg.appendChild(lag("text", { x: i * bredde + bredde / 2, y: H + 18, "text-anchor": "middle" }, mnd[i].startsWith("Før") ? "Start" : mnd[i].slice(0, 3)));
     });
     svg.appendChild(lag("line", { class: "null", x1: 0, x2: W, y1: y0, y2: y0 }));
     const to = html("div", "mf-to");
