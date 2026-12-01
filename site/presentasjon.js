@@ -264,7 +264,13 @@
       { tekst: "Holder rammen ved lav etterspørsel", test: h => h.behov[iLav] <= ramme, vis: h => kr(h.behov[iLav]) },
     ];
     sil.appendChild(html("div"));
-    for (const h of handlinger) sil.appendChild(html("div", "sil-hode", h.id === "avstå" ? "Avstå" : h.id));
+    // Tilbakemelding nr 43: salens navn i kolonnetittelen, ikke bare bokstaven
+    for (const h of handlinger) {
+      const hode = html("div", "sil-hode");
+      if (h.id === "avstå") hode.append(html("span", "sil-bokstav", "Avstå"));
+      else hode.append(html("span", "sil-bokstav", h.id), html("span", "sil-salnavn", navn[h.id].replace(/^.: /, "")));
+      sil.appendChild(hode);
+    }
     const igjen = new Set(handlinger.map(h => h.id));
     for (const k of krav) {
       sil.appendChild(html("div", "sil-krav", k.tekst));
