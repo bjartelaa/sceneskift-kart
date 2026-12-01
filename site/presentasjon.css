@@ -613,3 +613,20 @@ body:not(.vis-forklaring) .tur .tk-liten { display: none !important; }
 /* Kontantstrøm i turen: mer luft mellom figuren og tabellen og mellom radene (tilbakemelding nr 36) */
 .tur.kort40 .tk-stablet { gap: 26px; }
 .tur.kort40 .tk-stablet .tk-tabell.tett th, .tur.kort40 .tk-stablet .tk-tabell.tett td { padding: 6px 10px; }
+
+/* Tilbakemelding nr 45: avkastning (IRR, ROIC, ROE) på Resultatene og Blanding, utenfor caset */
+.nokkel-lapp { display: block; width: max-content; margin-top: 26px; padding: 12px 20px 10px; background: var(--tape); transform: rotate(.6deg); filter: drop-shadow(0 2px 0 rgba(0,0,0,.15)); }
+.nokkel-lapp[hidden] { display: none; }
+.nk-tittel { margin: 0 0 6px; font-family: "Marker", cursive; font-size: 24px; }
+.nk-tabell { border-collapse: collapse; font-size: 22px; font-variant-numeric: tabular-nums; }
+.nk-tabell th, .nk-tabell td { padding: 3px 0 3px 22px; text-align: right; }
+.nk-tabell th:first-child { padding-left: 0; text-align: left; }
+.nk-tabell tr:first-child th { font-size: 16px; font-weight: 700; color: var(--blekk-svak); }
+.nk-tabell tr.valgt { font-weight: 800; }
+.nk-tabell tr.valgt th:first-child { box-shadow: inset 4px 0 0 var(--gul); padding-left: 8px; }
+.nk-merk { margin: 6px 0 0; font-size: 15px; color: var(--blekk-svak); max-width: 360px; }
+.bl-nokkel { display: flex; align-items: flex-end; gap: 70px; margin-top: 22px; }
+.bl-nokkel[hidden] { display: none; }
+.bl-nk { min-width: 300px; }
+.bl-nk-verdi { margin: 2px 0 0; font-size: 34px; font-weight: 800; font-stretch: 88%; line-height: 1; font-variant-numeric: tabular-nums; }
+.bl-nk-merk { margin: 0; font-size: 15px; color: var(--blekk-svak); }

@@ -27,9 +27,12 @@ Tvisten etter caserådet: tolv billetter, alle i C. Neste trykk snur dem til sal
 
 ```
 node scripts/blanding.mjs
+node scripts/nokkeltall.mjs
 ```
 
 Skriptet bruker `besteBlanding` i `../konsertplan/src/forslag.js` og skriver `site/data/blanding.js`. Kjør det på nytt hvis Konsertplan eller casen endres.
+
+`nokkeltall.mjs` skriver `site/data/nokkeltall.js`: IRR per måned, ROIC og ROE per sal og scenario og for blandingen. Brukes av lappen «Avkastning» på Resultatene og raden under nåverdien på Blanding (tilbakemelding nr 45, utenfor caset). Kapitalen er startkapitalen på 250 000 kr. ROIC er sesongens resultat før rente, ROE etter rente på lån over rammen. Kjør det på nytt hvis Konsertplan eller casen endres.
 
 ## Turen og panelet
 

@@ -9,6 +9,9 @@
   const nb = v => Math.round(v).toLocaleString("nb-NO").replace("\u2212", "-");
   const kr = v => nb(v) + " kr";
   const pst = v => (v * 100).toLocaleString("nb-NO", { maximumFractionDigits: 0 }) + " %";
+  const pst1 = v => (v == null ? "ingen" : (v * 100).toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace("\u2212", "-") + " %");
+  // Tilbakemelding nr 45: IRR, ROIC og ROE, utenfor caset. Regnet av scripts/nokkeltall.mjs med Konsertplan-motoren
+  const NT = window.NOKKELTALL;
   const navn = { A: "A: Lune Sal", B: "B: Søyleverket", C: "C: Skarvkaien", "avstå": "Avstå" };
 
   const lerret = document.getElementById("lerret");
@@ -148,6 +151,25 @@
       valgEl.querySelector(".valg-hva").textContent = v.id === "avstå" ? "Avstå" : "Velg " + navn[v.id];
       valgEl.querySelector(".valg-nv").textContent = "Nåverdi " + kr(v.nv);
       valgEl.querySelector(".valg-merk").textContent = tittel === "Høy etterspørsel" ? "Oppside, inngår ikke i rådet" : "";
+      visNokkel(tittel, v.id);
+    }
+    // Nr 45: avkastning per sal for scenarioet, salen som velges er uthevet
+    const nokkelEl = document.getElementById("nokkel-lapp");
+    function visNokkel(tittel, valgt) {
+      const sc = NT?.scenarioer.find(x => x.navn === tittel);
+      nokkelEl.hidden = !sc;
+      if (!sc) return;
+      const t = html("table", "nk-tabell");
+      const hode = html("tr");
+      for (const x of ["", "IRR per mnd", "ROIC", "ROE"]) hode.append(html("th", "", x));
+      t.append(hode);
+      for (const id of ["A", "B", "C"]) {
+        const m = sc.saler[id], r = html("tr", id === valgt ? "valgt" : "");
+        r.append(html("th", "", id), html("td", "", pst1(m.irr)), html("td", "", pst1(m.roic)), html("td", "", pst1(m.roe)));
+        t.append(r);
+      }
+      nokkelEl.replaceChildren(html("p", "nk-tittel", "Avkastning, utenfor caset"), t,
+        html("p", "nk-merk", `Kapital: startkapitalen på ${kr(NT.kapital)}. ROE er etter rente på lån over rammen.`));
     }
     const knapper = knapperad(document.getElementById("scenariovelger"), scenarioer, vis);
     function vis(i) {
@@ -328,6 +350,16 @@
     });
     let steg = 0, tidtakere = [], anim = 0;
     function sett(el, v) { el.textContent = kr(v); }
+    // Nr 45: samme avkastningsmål under nåverdi og finansieringsbehov, for alt i C eller blandingen
+    const blNokkel = document.getElementById("bl-nokkel");
+    function visBlNokkel(blandet) {
+      const m = NT?.blanding[blandet ? "blandet" : "caset"];
+      blNokkel.hidden = !m;
+      if (!m) return;
+      const del = (etikett, v) => { const d = html("div", "bl-nk"); d.append(html("p", "bl-etikett", etikett), html("p", "bl-nk-verdi", pst1(v))); return d; };
+      blNokkel.replaceChildren(del("IRR per måned", m.irr), del("ROIC", m.roic), del("ROE", m.roe),
+        html("p", "bl-nk-merk", `Utenfor caset. Kapital: startkapitalen på ${kr(NT.kapital)}`));
+    }
     function tell(fra, til) {
       cancelAnimationFrame(anim);
       if (rolig()) { sett(nvEl, til.nv); sett(bhEl, til.behov); return; }
@@ -350,6 +382,7 @@
       const forrige = steg;
       steg = Math.max(0, Math.min(1, i));
       const blandet = steg === 1;
+      visBlNokkel(blandet);
       const pluss = BL.blandet.nv - BL.caset.nv, mer = BL.blandet.behov - BL.caset.behov;
       tittel.textContent = blandet ? `Sal per konsert gir ${kr(pluss)} mer` : "Men må alle tolv gå i samme sal?";
       nvEndring.textContent = blandet ? `+${kr(pluss)} mot alt i C` : "Alt i C, som i caset";
