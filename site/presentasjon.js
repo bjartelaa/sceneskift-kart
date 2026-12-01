@@ -10,7 +10,7 @@
   const kr = v => nb(v) + " kr";
   const pst = v => (v * 100).toLocaleString("nb-NO", { maximumFractionDigits: 0 }) + " %";
   const pst1 = v => (v == null ? "ingen" : (v * 100).toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace("\u2212", "-") + " %");
-  // Tilbakemelding nr 45: IRR, ROIC og ROE, utenfor caset. Regnet av scripts/nokkeltall.mjs med Konsertplan-motoren
+  // Tilbakemelding nr 45: IRR, ROIC og ROE på Blanding, utenfor caset. Regnet av scripts/nokkeltall.mjs med Konsertplan-motoren
   const NT = window.NOKKELTALL;
   const navn = { A: "A: Lune Sal", B: "B: Søyleverket", C: "C: Skarvkaien", "avstå": "Avstå" };
 
@@ -151,16 +151,6 @@
       valgEl.querySelector(".valg-hva").textContent = v.id === "avstå" ? "Avstå" : "Velg " + navn[v.id];
       valgEl.querySelector(".valg-nv").textContent = "Nåverdi " + kr(v.nv);
       valgEl.querySelector(".valg-merk").textContent = tittel === "Høy etterspørsel" ? "Oppside, inngår ikke i rådet" : "";
-      visNokkel(tittel, v.id);
-    }
-    // Nr 45: avkastning for salen som velges i scenarioet, utenfor caset. Avstå: ingen lapp
-    const nokkelEl = document.getElementById("nokkel-lapp");
-    function visNokkel(tittel, valgt) {
-      const m = NT?.scenarioer.find(x => x.navn === tittel)?.saler[valgt];
-      nokkelEl.hidden = !m;
-      if (!m) return;
-      const linje = (etikett, v) => { const p = html("p", "nk-linje"); p.append(html("span", "", etikett), html("b", "", pst1(v))); return p; };
-      nokkelEl.replaceChildren(html("p", "nk-tittel", "Utenfor caset"), linje("IRR per måned", m.irr), linje("ROIC", m.roic), linje("ROE", m.roe));
     }
     const knapper = knapperad(document.getElementById("scenariovelger"), scenarioer, vis);
     function vis(i) {

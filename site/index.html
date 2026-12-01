@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sceneskift: presentasjon</title>
-<link rel="stylesheet" href="presentasjon.css?v=20261201d">
-<link rel="stylesheet" href="detaljer.css?v=20261201d">
+<link rel="stylesheet" href="presentasjon.css?v=20261201e">
+<link rel="stylesheet" href="detaljer.css?v=20261201e">
 </head>
 <body>
 <main class="sal" id="sal">
@@ -68,7 +68,6 @@
         <div>
           <div class="velger" id="scenariovelger" role="group" aria-label="Velg scenario"></div>
           <div class="valg-lapp" id="resultat-valg" aria-live="polite"><p class="valg-hva"></p><p class="valg-nv"></p><p class="valg-merk"></p></div>
-          <div class="nokkel-lapp" id="nokkel-lapp" aria-live="polite" hidden></div>
           <p class="oppsummering forklaring" id="oppsummering" aria-live="polite"></p>
           <p class="forklar forklaring">Hver prikk er en handling. Langt opp er høy nåverdi. Til høyre for streken trenger avtalen mer enn rammen. Hold over eller trykk på en prikk for tallene.</p>
         </div>
@@ -80,7 +79,6 @@
           <li>To mål: nåverdi og finansieringsbehov. Behovet er det største beløpet vi ligger ute med.</li>
           <li>Bytt scenario og vis hva som flytter seg.</li>
           <li>Hold over eller trykk på en prikk for tallene.</li>
-          <li>Lappen under «Velg» er utenfor caset: IRR, ROIC og ROE for salen som velges, med startkapitalen på 250 000 kr. IRR rangerer C over B fordi C binder mindre penger. Rådet bygger på nåverdi og rammen, ikke på IRR.</li>
         </ul>
       </aside>
     </section>
@@ -160,6 +158,7 @@
           <li>Trykk videre: billettene snus til salen som gir mest, og tallene teller opp.</li>
           <li>A tar de mellomstore konsertene, C de minste og de største. Fortsatt innenfor rammen.</li>
           <li>Krever at utleierne godtar enkeltkonserter. Det er ikke en del av tilbudene.</li>
+          <li>IRR, ROIC og ROE under tallene: startkapitalen på 250 000 kr er kapitalen. ROE er etter rente på lån over rammen. Spør sensor: med alle salene ville IRR rangert C over B, fordi C binder mindre penger. Rådet bygger på nåverdi og rammen.</li>
           <li>I Konsertplan: trykk «Beste blanding» i programmet. «Tilbake til presentasjonen» går rett til avslutningen.</li>
         </ul>
       </aside>
@@ -194,11 +193,11 @@
   <button class="fullskjerm-knapp" id="fullskjerm-knapp" type="button" title="Fullskjerm (F)">Fullskjerm</button>
 </main>
 
-<script src="data/graph.js?v=20261201d"></script>
-<script src="data/blanding.js?v=20261201d"></script>
-<script src="data/nokkeltall.js?v=20261201d"></script>
-<script src="detaljer.js?v=20261201d"></script>
-<script src="tur.js?v=20261201d"></script>
-<script src="presentasjon.js?v=20261201d"></script>
+<script src="data/graph.js?v=20261201e"></script>
+<script src="data/blanding.js?v=20261201e"></script>
+<script src="data/nokkeltall.js?v=20261201e"></script>
+<script src="detaljer.js?v=20261201e"></script>
+<script src="tur.js?v=20261201e"></script>
+<script src="presentasjon.js?v=20261201e"></script>
 </body>
 </html>

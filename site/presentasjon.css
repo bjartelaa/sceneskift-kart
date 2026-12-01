@@ -614,12 +614,7 @@ body:not(.vis-forklaring) .tur .tk-liten { display: none !important; }
 .tur.kort40 .tk-stablet { gap: 26px; }
 .tur.kort40 .tk-stablet .tk-tabell.tett th, .tur.kort40 .tk-stablet .tk-tabell.tett td { padding: 6px 10px; }
 
-/* Tilbakemelding nr 45: avkastning (IRR, ROIC, ROE) på Resultatene og Blanding, utenfor caset */
-.nokkel-lapp { display: block; width: max-content; margin-top: 26px; padding: 12px 20px 10px; background: var(--tape); transform: rotate(.6deg); filter: drop-shadow(0 2px 0 rgba(0,0,0,.15)); }
-.nokkel-lapp[hidden] { display: none; }
-.nk-tittel { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--blekk-svak); }
-.nk-linje { display: flex; justify-content: space-between; gap: 28px; margin: 0; font-size: 22px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.nk-linje b { font-weight: 800; }
+/* Tilbakemelding nr 45: avkastning (IRR, ROIC, ROE) på Blanding, utenfor caset */
 .bl-nokkel { display: flex; align-items: flex-end; gap: 70px; margin-top: 22px; }
 .bl-nokkel[hidden] { display: none; }
 .bl-nk { min-width: 300px; }
