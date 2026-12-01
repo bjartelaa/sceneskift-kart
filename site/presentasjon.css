@@ -239,16 +239,6 @@ body {
 .regler td { padding: 11px 0; border-bottom: 1px solid var(--strek); vertical-align: top; }
 .regler td:last-child { padding-left: 16px; text-align: right; font-family: "Marker", cursive; font-size: 26px; white-space: nowrap; }
 .regler tr.var td { font-weight: 700; }
-.utkast {
-  position: absolute;
-  top: 34px; right: 380px;
-  margin: 0;
-  padding: 6px 16px 4px;
-  background: var(--gul);
-  font-family: "Marker", cursive;
-  font-size: 22px;
-  transform: rotate(3deg);
-}
 
 /* Notater for den som snakker (N) */
 .notat { display: none; }
@@ -582,7 +572,6 @@ body:not(.vis-forklaring) .tur .tk-liten { display: none !important; }
 .rad .polaroid { margin: 0; }
 .rad .polaroid img { height: 230px; }
 .rad .tittel { max-width: 1030px; }
-.rad .utkast { right: 490px; top: 22px; }
 
 /* Fullskjerm: liten knapp øverst til høyre på alle sidene, forklaringsknappen står til venstre for den på forsiden */
 .fullskjerm-knapp {

@@ -17,7 +17,7 @@ Presentasjonen åpner tavla og Konsertplan i samme fane med `?fra=presentasjon`.
 
 Siden trenger ikke nett: fonter, bilder og data ligger i mappa.
 
-Tallene i presentasjonen (avtalekort, figurene, grensene og beslutningsreglene) hentes fra `site/data/graph.js`, altså fra arbeidsboka. Teksten står i `site/index.html`. Rådet etter caset (`#5`) er merket «Utkast» til gruppa har formulert rådet selv.
+Tallene i presentasjonen (avtalekort, figurene, grensene og beslutningsreglene) hentes fra `site/data/graph.js`, altså fra arbeidsboka. Teksten står i `site/index.html`. Rådet etter caset (`#5`) var merket «Utkast» til 1.12.2026, da gruppa godkjente formuleringen.
 
 Anbefalingen nederst på Usikkerheten følger valget: høyest nåverdi blant avtalene som holder rammen og gir pluss, ellers avstå. På Resultatene viser prikkene tallene når man holder over eller trykker.
 
