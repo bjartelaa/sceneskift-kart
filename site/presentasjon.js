@@ -153,23 +153,14 @@
       valgEl.querySelector(".valg-merk").textContent = tittel === "Høy etterspørsel" ? "Oppside, inngår ikke i rådet" : "";
       visNokkel(tittel, v.id);
     }
-    // Nr 45: avkastning per sal for scenarioet, salen som velges er uthevet
+    // Nr 45: avkastning for salen som velges i scenarioet, utenfor caset. Avstå: ingen lapp
     const nokkelEl = document.getElementById("nokkel-lapp");
     function visNokkel(tittel, valgt) {
-      const sc = NT?.scenarioer.find(x => x.navn === tittel);
-      nokkelEl.hidden = !sc;
-      if (!sc) return;
-      const t = html("table", "nk-tabell");
-      const hode = html("tr");
-      for (const x of ["", "IRR per mnd", "ROIC", "ROE"]) hode.append(html("th", "", x));
-      t.append(hode);
-      for (const id of ["A", "B", "C"]) {
-        const m = sc.saler[id], r = html("tr", id === valgt ? "valgt" : "");
-        r.append(html("th", "", id), html("td", "", pst1(m.irr)), html("td", "", pst1(m.roic)), html("td", "", pst1(m.roe)));
-        t.append(r);
-      }
-      nokkelEl.replaceChildren(html("p", "nk-tittel", "Avkastning, utenfor caset"), t,
-        html("p", "nk-merk", `Kapital: startkapitalen på ${kr(NT.kapital)}. ROE er etter rente på lån over rammen.`));
+      const m = NT?.scenarioer.find(x => x.navn === tittel)?.saler[valgt];
+      nokkelEl.hidden = !m;
+      if (!m) return;
+      const linje = (etikett, v) => { const p = html("p", "nk-linje"); p.append(html("span", "", etikett), html("b", "", pst1(v))); return p; };
+      nokkelEl.replaceChildren(html("p", "nk-tittel", "Utenfor caset"), linje("IRR per måned", m.irr), linje("ROIC", m.roic), linje("ROE", m.roe));
     }
     const knapper = knapperad(document.getElementById("scenariovelger"), scenarioer, vis);
     function vis(i) {

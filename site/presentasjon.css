@@ -617,14 +617,9 @@ body:not(.vis-forklaring) .tur .tk-liten { display: none !important; }
 /* Tilbakemelding nr 45: avkastning (IRR, ROIC, ROE) på Resultatene og Blanding, utenfor caset */
 .nokkel-lapp { display: block; width: max-content; margin-top: 26px; padding: 12px 20px 10px; background: var(--tape); transform: rotate(.6deg); filter: drop-shadow(0 2px 0 rgba(0,0,0,.15)); }
 .nokkel-lapp[hidden] { display: none; }
-.nk-tittel { margin: 0 0 6px; font-family: "Marker", cursive; font-size: 24px; }
-.nk-tabell { border-collapse: collapse; font-size: 22px; font-variant-numeric: tabular-nums; }
-.nk-tabell th, .nk-tabell td { padding: 3px 0 3px 22px; text-align: right; }
-.nk-tabell th:first-child { padding-left: 0; text-align: left; }
-.nk-tabell tr:first-child th { font-size: 16px; font-weight: 700; color: var(--blekk-svak); }
-.nk-tabell tr.valgt { font-weight: 800; }
-.nk-tabell tr.valgt th:first-child { box-shadow: inset 4px 0 0 var(--gul); padding-left: 8px; }
-.nk-merk { margin: 6px 0 0; font-size: 15px; color: var(--blekk-svak); max-width: 360px; }
+.nk-tittel { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--blekk-svak); }
+.nk-linje { display: flex; justify-content: space-between; gap: 28px; margin: 0; font-size: 22px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.nk-linje b { font-weight: 800; }
 .bl-nokkel { display: flex; align-items: flex-end; gap: 70px; margin-top: 22px; }
 .bl-nokkel[hidden] { display: none; }
 .bl-nk { min-width: 300px; }
