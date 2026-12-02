@@ -13,13 +13,13 @@ Presentasjonen på nett: https://bjartelaa.github.io/sceneskift-kart/site/ og ta
 - Lerretet er 1600 × 900 og skaleres til skjermen. På andre skjermformater strekkes bakgrunnene ut over kanten, så det blir ingen striper.
 - `site/tavla.html`: tavla alene. Direkte lenke til en lapp: `tavla.html#konserter`, `#nv`, `#salg` osv. Panelet viser «Hva vi har gjort» med tabellene fra arbeidsboka for hver lapp.
 
-Presentasjonen åpner tavla og Konsertplan i samme fane med `?fra=presentasjon`. «Til presentasjonen» på tavla går tilbake til samme side og steg. Konsertplan åpnes fra Blanding med `&tilbake=slutt`, så «Tilbake til presentasjonen» går rett til avslutningen. Avslutningen («Takk for oss») har to knapper til spørsmålsrunden: «Åpne Konsertplan» (Anbefaling, også med `&tilbake=slutt`) og «Åpne modellkartet» (tavla). Begge leder tilbake til avslutningen. Konsertplan må ligge ved siden av dette repoet (`~/Documents/konsertplan`).
+Presentasjonen åpner tavla og Konsertplan i samme fane med `?fra=presentasjon`. «Til presentasjonen» på tavla går tilbake til samme side og steg. Konsertplan åpnes fra Blanding med `&tilbake=slutt`, så «Tilbake til presentasjonen» går rett til avslutningen. Avslutningen («Takk for oss») har to knapper til spørsmålsrunden: «Åpne Konsertplan» (Anbefaling, også med `&tilbake=slutt`, og med `&blanding=1` så beste blanding er lagt inn i programmet og anbefalingen viser egen plan) og «Åpne modellkartet» (tavla). Begge leder tilbake til avslutningen. Konsertplan må ligge ved siden av dette repoet (`~/Documents/konsertplan`).
 
 Siden trenger ikke nett: fonter, bilder og data ligger i mappa.
 
 Tallene i presentasjonen (avtalekort, figurene, grensene og beslutningsreglene) hentes fra `site/data/graph.js`, altså fra arbeidsboka. Teksten står i `site/index.html`. Rådet etter caset (`#5`) var merket «Utkast» til 1.12.2026, da gruppa godkjente formuleringen.
 
-Anbefalingen nederst på Usikkerheten følger valget: høyest nåverdi blant avtalene som holder rammen og gir pluss, ellers avstå. På Resultatene viser prikkene tallene når man holder over eller trykker.
+Usikkerheten (`#4`) blas med piltastene gjennom de fire scenarioene: Basis (`#4.0`), Lav etterspørsel (`#4.1`), Høyere pakkepris (`#4.2`) og Samlet (`#4.3`). Knappene virker også med musa, og piltasten fortsetter derfra. Anbefalingen nederst på Usikkerheten følger valget: høyest nåverdi blant avtalene som holder rammen og gir pluss, ellers avstå. På Resultatene viser prikkene tallene når man holder over eller trykker.
 
 ## Blanding (`#6`)
 

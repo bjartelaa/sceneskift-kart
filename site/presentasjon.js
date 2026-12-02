@@ -182,8 +182,9 @@
     return t;
   }
 
-  // Usikkerheten: rutenettet etterspørsel × pakkepris fra datatabellene
-  {
+  // Usikkerheten: rutenettet etterspørsel × pakkepris fra datatabellene.
+  // Stegvis som Blanding: piltastene går gjennom de fire scenarioene (Basis, Lav, Høyere pakkepris, Samlet)
+  const usikkerhet = (() => {
     const R = G.rutenett;
     const svg = document.getElementById("usikker");
     const iSalg = v => R.salg.findIndex(s => Math.abs(s - v) < 1e-9);
@@ -220,15 +221,22 @@
       svg.append(nvSoyle, bhSoyle, nvTekst, bhTekst);
       deler[a] = { nvSoyle, bhSoyle, nvTekst, bhTekst };
     }
-    let si = scen[0][1], pi = scen[0][2];
+    let steg = 0, si = scen[0][1], pi = scen[0][2];
     const tekst = document.getElementById("usikker-tekst");
-    const sKnapper = knapperad(document.getElementById("usikker-scenario"), scen.map(s => s[0]), i => { si = scen[i][1]; pi = scen[i][2]; vis(); });
-    const salgKnapper = knapperad(document.getElementById("usikker-salg"), R.salg.map(pst), i => { si = i; vis(); });
-    const pakkeKnapper = knapperad(document.getElementById("usikker-pakke"), R.pakker.map(p => nb(p / 1000) + " 000"), i => { pi = i; vis(); });
-    function vis() {
+    const sKnapper = knapperad(document.getElementById("usikker-scenario"), scen.map(s => s[0]), i => { visSteg(i); lagreAdresse(); });
+    const salgKnapper = knapperad(document.getElementById("usikker-salg"), R.salg.map(pst), i => { si = i; tegn(); lagreAdresse(); });
+    const pakkeKnapper = knapperad(document.getElementById("usikker-pakke"), R.pakker.map(p => nb(p / 1000) + " 000"), i => { pi = i; tegn(); lagreAdresse(); });
+    function visSteg(i) {
+      steg = Math.max(0, Math.min(scen.length - 1, i));
+      si = scen[steg][1]; pi = scen[steg][2];
+      tegn();
+    }
+    function tegn() {
+      const s = scen.findIndex(x => x[1] === si && x[2] === pi);
+      if (s >= 0) steg = s;   // salg og pakke valgt for hånd: steget følger hvis det er et av scenarioene
       trykk(salgKnapper, si);
       trykk(pakkeKnapper, pi);
-      trykk(sKnapper, scen.findIndex(s => s[1] === si && s[2] === pi));
+      trykk(sKnapper, s);
       const rad = [];
       for (const a of ["A", "B", "C"]) {
         const nv = R.avtaler[a].nv[si][pi], bh = R.avtaler[a].behov[si][pi];
@@ -255,8 +263,15 @@
       anbefaling.textContent = valg ? `Velg ${navn[valg]}` : "Avstå";
     }
     const anbefaling = document.getElementById("usikker-anbefaling");
-    vis();
-  }
+    visSteg(0);
+    return {
+      antall: scen.length,
+      get steg() { return steg; },
+      vis: visSteg,
+      neste() { if (steg < scen.length - 1) { visSteg(steg + 1); return true; } return false; },
+      forrige() { if (steg > 0) { visSteg(steg - 1); return true; } return false; },
+    };
+  })();
 
   // Rådet: hver handling må gjennom tre krav (regel 1)
   {
@@ -435,7 +450,7 @@
     stegNav.appendChild(k);
     return k;
   });
-  const stegvis = el => (el.classList.contains("tur") ? window.TUR : el.classList.contains("blanding") ? blanding : null);
+  const stegvis = el => (el.classList.contains("tur") ? window.TUR : el.classList.contains("blanding") ? blanding : el.classList.contains("usikkerheten") ? usikkerhet : null);
   function gaaTil(i, bakover, turSteg) {
     aktiv = Math.max(0, Math.min(bilder.length - 1, i));
     // Kommer vi baklengs inn i et stegvis lysbilde, starter vi på siste steg
@@ -473,7 +488,7 @@
     else if (key === "n" || key === "N") document.body.classList.toggle("vis-notater");
     else if (key === "t" || key === "T") visForklaring(!document.body.classList.contains("vis-forklaring"));
     else return false;
-    lagreAdresse();   // Blanding sier ikke fra selv når den bytter steg
+    lagreAdresse();   // Blanding og Usikkerheten sier ikke fra selv når de bytter steg
     return true;
   }
   addEventListener("keydown", e => {
