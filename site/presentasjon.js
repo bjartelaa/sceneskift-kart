@@ -46,10 +46,11 @@
   for (const e of document.querySelectorAll("[data-tall]")) e.textContent = tall[e.dataset.tall];
 
   // Beslutningen: avtalekortene
+  const MND_B = ["", "januar", "februar", "mars", "april", "mai", "juni", "juli"];
   const kort = [
-    { navn: navn.A, bilde: "img/sal-a.jpg", rot: -1.2, linjer: [[`${verdi("avtale_a", "plasser_A")}`, "salgbare plasser"], [kr(verdi("avtale_a", "leie_A")), "i leie per konsert"]] },
-    { navn: navn.B, bilde: "img/sal-b.jpg", rot: .8, linjer: [[`${verdi("avtale_b", "plasser_B")}`, "salgbare plasser"], [kr(verdi("avtale_b", "B_sesongleie") + verdi("avtale_b", "B_tilpasning")), "fast for sesongen, mye før start"]] },
-    { navn: navn.C, bilde: "img/sal-c.jpg", rot: -.6, linjer: [[`${verdi("avtale_c", "plasser_C")}`, "salgbare plasser"], [pst(verdi("avtale_c", "C_andel")), `av billettoppgjøret, minst ${kr(verdi("avtale_c", "C_min"))} per konsert`]] },
+    { navn: navn.A, bilde: "img/sal-a.jpg", rot: -1.2, linjer: [[`${verdi("avtale_a", "plasser_A")}`, "salgbare plasser"], [kr(verdi("avtale_a", "leie_A")), "i leie per konsert, betalt i konsertmåneden"]] },
+    { navn: navn.B, bilde: "img/sal-b.jpg", rot: .8, linjer: [[`${verdi("avtale_b", "plasser_B")}`, "salgbare plasser"], [kr(verdi("avtale_b", "B_sesongleie") + verdi("avtale_b", "B_tilpasning")), `fast for sesongen: ${kr(verdi("avtale_b", "B_tilpasning") + verdi("avtale_b", "B_sesongleie") * verdi("avtale_b", "B_andel_t0"))} før start, ${kr(verdi("avtale_b", "B_sesongleie") * (1 - verdi("avtale_b", "B_andel_t0")))} i ${MND_B[verdi("avtale_b", "B_mnd_rest")]}`]] },
+    { navn: navn.C, bilde: "img/sal-c.jpg", rot: -.6, linjer: [[`${verdi("avtale_c", "plasser_C")}`, "salgbare plasser"], [pst(verdi("avtale_c", "C_andel")), `av billettoppgjøret, minst ${kr(verdi("avtale_c", "C_min"))} per konsert, betalt måneden etter`]] },
     { navn: navn["avstå"], avsta: true, rot: 1.1, linjer: [["0 kr", "ingen betalinger, ingen risiko"]] },
   ];
   const kortRad = document.getElementById("avtalekort");
