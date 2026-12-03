@@ -10,7 +10,7 @@
   const kr = v => nb(v) + " kr";
   const pst = v => (v * 100).toLocaleString("nb-NO", { maximumFractionDigits: 0 }) + " %";
   const pst1 = v => (v == null ? "ingen" : (v * 100).toLocaleString("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace("\u2212", "-") + " %");
-  // Tilbakemelding nr 45: IRR, ROIC og ROE på Blanding, utenfor caset. Regnet av scripts/nokkeltall.mjs med Konsertplan-motoren
+  // Tilbakemelding nr 45: IRR og ROE på Blanding (ROIC tatt bort 3.12), utenfor caset. Regnet av scripts/nokkeltall.mjs med Konsertplan-motoren
   const NT = window.NOKKELTALL;
   const navn = { A: "A: Lune Sal", B: "B: Søyleverket", C: "C: Skarvkaien", "avstå": "Avstå" };
 
@@ -354,7 +354,7 @@
       blNokkel.hidden = !m;
       if (!m) return;
       const del = (etikett, v) => { const d = html("div", "bl-nk"); d.append(html("p", "bl-etikett", etikett), html("p", "bl-nk-verdi", pst1(v))); return d; };
-      blNokkel.replaceChildren(del("IRR per måned", m.irr), del("ROIC", m.roic), del("ROE", m.roe),
+      blNokkel.replaceChildren(del("IRR per måned", m.irr), del("ROE", m.roe),
         html("p", "bl-nk-merk", `Utenfor caset. Kapital: startkapitalen på ${kr(NT.kapital)}`));
     }
     function tell(fra, til) {
