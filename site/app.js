@@ -3,6 +3,17 @@
   const W = 1800, H = 940;
   const SVG = "http://www.w3.org/2000/svg";
 
+  // Permanent Marker tegner & nesten som +. I markørskrift tegnes & derfor som en egen strek (Rigg & Ro)
+  const AMP = '<svg class="amp" viewBox="0 0 20 24" aria-hidden="true"><path d="M17.5 21.5 L6.5 9.5 C3.6 6.4 4.4 2.4 8.2 2.3 C11.8 2.2 12.4 5.9 9.6 8.7 L4.6 13.6 C1.6 16.6 2.4 21.6 7 21.7 C10.6 21.8 13.4 19.4 15.6 15.2"/></svg>';
+  function markorTekst(el, tekst) {
+    el.textContent = "";
+    String(tekst).split("&").forEach((d, i) => {
+      if (i) el.insertAdjacentHTML("beforeend", AMP);
+      el.appendChild(document.createTextNode(d));
+    });
+    return el;
+  }
+
   const TYPER = {
     data:       { farge: "var(--blaa)",    traad: "#2e6bd9", ord: "Data" },
     input:      { farge: "var(--gul)",     traad: "#d29c00", ord: "Forutsetninger" },
@@ -41,7 +52,7 @@
     if (!t.ingenFlik) b.style.setProperty("--c", t.farge);
     b.dataset.id = n.id;
     b.innerHTML = `<span class="lapp-wrap"><span class="lapp-tekst"></span><span class="lapp-flik"></span></span>`;
-    b.querySelector(".lapp-tekst").textContent = n.label;
+    markorTekst(b.querySelector(".lapp-tekst"), n.label);
     b.setAttribute("aria-label", `${n.label}, ${t.ord}`);
     b.addEventListener("click", e => { e.stopPropagation(); velg(n.id); });
     tavle.appendChild(b);
@@ -476,7 +487,7 @@
     innhold.innerHTML = "";
     const typ = lagEl("p", "p-type");
     typ.append(flik(n.kind), document.createTextNode(t.ord));
-    innhold.append(typ, lagEl("h2", "p-tittel", n.label), lagEl("p", "p-desc", n.desc));
+    innhold.append(typ, markorTekst(lagEl("h2", "p-tittel"), n.label), lagEl("p", "p-desc", n.desc));
     if (n.ark) innhold.appendChild(lagEl("p", "p-meta", `Arket ${n.ark}, ${n.formler} formler`));
     const det = window.DETALJER && window.DETALJER.LAPP[n.id];
     panel.classList.toggle("bred", !!(det && det.kort));

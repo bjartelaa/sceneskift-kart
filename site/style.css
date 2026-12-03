@@ -465,3 +465,7 @@ details[open] .celle-sum span { text-decoration: underline; text-underline-offse
 .tavle.rute .lapp:not(.paa-vei) { opacity: .35; }
 .tavle.rute .traad { opacity: .2; }
 .tavle.rute .lapp.paa-vei { z-index: 3; }
+
+/* & i markørskrift, tegnet som strek (se markorTekst i app.js) */
+svg.amp { display: inline-block; width: .62em; height: .8em; margin: 0 .08em; vertical-align: -.04em; overflow: visible; }
+svg.amp path { fill: none; stroke: currentColor; stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; }
