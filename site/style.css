@@ -27,6 +27,11 @@
   --gronn: #2c9d57;
   --pluss: #1f7a45;
   --minus: #b3263e;
+  /* Salene i samme farger som Konsertplan (7.12.2026) */
+  --sal-a: #2e6bd9;
+  --sal-b: #d9a512;
+  --sal-c: #e2477e;
+  --sal-avsta: #8a8f99;
   --panel-b: 460px;
 }
 

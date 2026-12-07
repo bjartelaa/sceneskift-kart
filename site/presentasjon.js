@@ -48,15 +48,16 @@
   // Beslutningen: avtalekortene
   const MND_B = ["", "januar", "februar", "mars", "april", "mai", "juni", "juli"];
   const kort = [
-    { navn: navn.A, bilde: "img/sal-a.jpg", rot: -1.2, linjer: [[`${verdi("avtale_a", "plasser_A")}`, "salgbare plasser"], [kr(verdi("avtale_a", "leie_A")), "i leie per konsert, betalt i konsertmåneden"]] },
-    { navn: navn.B, bilde: "img/sal-b.jpg", rot: .8, linjer: [[`${verdi("avtale_b", "plasser_B")}`, "salgbare plasser"], [kr(verdi("avtale_b", "B_sesongleie") + verdi("avtale_b", "B_tilpasning")), `fast for sesongen: ${kr(verdi("avtale_b", "B_tilpasning") + verdi("avtale_b", "B_sesongleie") * verdi("avtale_b", "B_andel_t0"))} før start, ${kr(verdi("avtale_b", "B_sesongleie") * (1 - verdi("avtale_b", "B_andel_t0")))} i ${MND_B[verdi("avtale_b", "B_mnd_rest")]}`]] },
-    { navn: navn.C, bilde: "img/sal-c.jpg", rot: -.6, linjer: [[`${verdi("avtale_c", "plasser_C")}`, "salgbare plasser"], [pst(verdi("avtale_c", "C_andel")), `av billettoppgjøret, minst ${kr(verdi("avtale_c", "C_min"))} per konsert, betalt måneden etter`]] },
+    { navn: navn.A, sal: "a", bilde: "img/sal-a.jpg", rot: -1.2, linjer: [[`${verdi("avtale_a", "plasser_A")}`, "salgbare plasser"], [kr(verdi("avtale_a", "leie_A")), "i leie per konsert, betalt i konsertmåneden"]] },
+    { navn: navn.B, sal: "b", bilde: "img/sal-b.jpg", rot: .8, linjer: [[`${verdi("avtale_b", "plasser_B")}`, "salgbare plasser"], [kr(verdi("avtale_b", "B_sesongleie") + verdi("avtale_b", "B_tilpasning")), `fast for sesongen: ${kr(verdi("avtale_b", "B_tilpasning") + verdi("avtale_b", "B_sesongleie") * verdi("avtale_b", "B_andel_t0"))} før start, ${kr(verdi("avtale_b", "B_sesongleie") * (1 - verdi("avtale_b", "B_andel_t0")))} i ${MND_B[verdi("avtale_b", "B_mnd_rest")]}`]] },
+    { navn: navn.C, sal: "c", bilde: "img/sal-c.jpg", rot: -.6, linjer: [[`${verdi("avtale_c", "plasser_C")}`, "salgbare plasser"], [pst(verdi("avtale_c", "C_andel")), `av billettoppgjøret, minst ${kr(verdi("avtale_c", "C_min"))} per konsert, betalt måneden etter`]] },
     { navn: navn["avstå"], avsta: true, rot: 1.1, linjer: [["0 kr", "ingen betalinger, ingen risiko"]] },
   ];
   const kortRad = document.getElementById("avtalekort");
   for (const k of kort) {
     const d = html("div", "kort" + (k.avsta ? " avsta" : ""));
     d.style.setProperty("--rot", k.rot + "deg");
+    if (k.sal) d.style.setProperty("--c", `var(--sal-${k.sal})`);
     const ul = html("ul");
     for (const [stor, tekst] of k.linjer) {
       const li = html("li");
@@ -106,7 +107,7 @@
       return hz;
     });
     const punkter = handlinger.map(h => {
-      const g = lag("g", { class: "punkt", tabindex: 0, role: "button", "aria-label": navn[h.id] });
+      const g = lag("g", { class: "punkt sal-" + (h.id === "avstå" ? "avsta" : h.id.toLowerCase()), tabindex: 0, role: "button", "aria-label": navn[h.id] });
       g.append(lag("circle", { class: "treff", r: 28 }), lag("circle", { r: 11, cx: 0, cy: 0 }), lag("text", { class: "merke", x: 18, y: -12 }, h.id === "avstå" ? "Avstå" : h.id));
       svg.appendChild(g);
       return { h, g };

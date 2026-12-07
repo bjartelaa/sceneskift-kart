@@ -17,52 +17,8 @@ window.TUR = (() => {
   const DATA = ["raa_ordrer", "raa_oppgjor", "ordrer_renset", "oppgjor", "avstemming"];
   const FORUTSETNINGER = ["scenario", "grunnlag", "salg", "pakke", "avtale_a", "avtale_b", "avtale_c", "finans"];
 
-  // Modellen i fire lapper, vist som en kjede med C som eksempel
-  function modellflyt() {
-    const { lag } = window.DETALJER;
-    const saldo = G.saldo.C, mnd = G.saldo.maaneder;
-    const nvC = node("nv").scenarioer.rader.find(r => r.handling === "C").verdier[0];
-    const laveste = Math.min(...saldo), iLav = saldo.indexOf(laveste);
-    const steg = (lapp, hva, tall, cls = "") => {
-      const d = html("div", "mf-steg " + cls);
-      d.append(html("p", "mf-lapp", lapp), html("p", "mf-hva", hva));
-      if (tall) d.append(tall instanceof Node ? tall : html("p", "mf-tall", tall));
-      return d;
-    };
-    // Saldo per måned som små søyler, laveste uthevet
-    const W = 640, H = 90, topp = 6, hoy = Math.max(0, ...saldo), lav = Math.min(0, ...saldo);
-    const svg = lag("svg", { class: "mf-saldo", viewBox: `0 0 ${W} ${H + 22}` });
-    const bredde = W / saldo.length;
-    const sy = v => topp + (hoy - v) / (hoy - lav) * (H - topp);
-    const y0 = sy(0);
-    saldo.forEach((v, i) => {
-      svg.appendChild(lag("rect", { class: i === iLav ? "lav" : v < 0 ? "neg" : "pos", x: i * bredde + 6, width: bredde - 12, y: Math.min(sy(v), y0), height: Math.abs(sy(v) - y0) }));
-      svg.appendChild(lag("text", { x: i * bredde + bredde / 2, y: H + 18, "text-anchor": "middle" }, mnd[i].startsWith("Før") ? "Start" : mnd[i].slice(0, 3)));
-    });
-    svg.appendChild(lag("line", { class: "null", x1: 0, x2: W, y1: y0, y2: y0 }));
-    const to = html("div", "mf-to");
-    to.append(
-      steg("Nåverdi", "hver måned diskontert", kr(nvC), "slutt"),
-      steg("Finansieringsbehov", `laveste saldo, ${mnd[iLav].toLowerCase()}`, kr(-laveste), "slutt"));
-    const d = html("div", "mf");
-    // Alternativ a: Konserter-steget viser én konsert regnet ut på én linje og bidraget fra alle tolv
-    const konserterSteg = ALT === "a"
-      ? steg("Konserter", "én konsert regnet ut, så alle tolv", kort(regnLinje(), bidragSoyler("C", true)))
-      : steg("Konserter", "billetter inn, pakke og leie ut, per konsert", `${nb(saldo[saldo.length - 1])} kr netto for sesongen`);
-    d.append(
-      html("p", "mf-eksempel", "Eksempel: C, Skarvkaien"),
-      konserterSteg,
-      steg("Kontantstrøm", "betalingene i riktig måned, saldo måned for måned", svg),
-      to);
-    if (ALT === "a") d.classList.add("mf-alt-a");
-    return d;
-  }
-
-  // Alternativer for overgangen fra forutsetningene til modellen (7.12, gruppa vil se valg før de bestemmer seg).
-  // ?alt=a: 2.7 beholdes, Konserter-steget får regnestykket og bidraget per konsert
-  // ?alt=b: nytt steg før 2.7, «Konserter: hva én konsert gir», med konsert 6 i C regnet ut og bidraget fra alle tolv
-  // ?alt=c: nytt steg før 2.7 med Konserter-kortet fra tavla, uendret
-  const ALT = new URLSearchParams(location.search).get("alt");
+  // Konserter (2.7): én konsert regnet ut og bidraget fra alle tolv, med C som eksempel.
+  // Erstattet kjeden «fra tolv konserter til to tall» 7.12.2026 (gruppa valgte alternativ B)
   const K = G.konserter;
   const k6 = K.find(k => k.konsert === "K06");
   const MND = G.saldo.maaneder.map(m => m.startsWith("Før") ? "før januar" : m.toLowerCase());
@@ -83,18 +39,13 @@ window.TUR = (() => {
       ["= " + kr(bidrag(k6, "C")), "bidrag fra konsert 6", "sum"],
     ]);
   }
-  // Samme regnestykke på én linje (alternativ a)
-  function regnLinje() {
-    return html("p", "mf-regn",
-      `Konsert 6: ${nb(k6.billetter_C)} billetter × ${kr(netto)} = ${nb(k6.oppgjor_C)} − pakke ${nb(k6.pakke1 + k6.pakke2)} − publikum ${nb(k6.publikum_C)} − leie ${nb(k6.leie_C)} = ${kr(bidrag(k6, "C"))}`);
-  }
   // Bidraget fra hver av de tolv konsertene som søyler, konsert 6 uthevet, summen til høyre
-  function bidragSoyler(a, liten = false) {
+  function bidragSoyler(a) {
     const { lag } = window.DETALJER;
     const v = K.map(k => bidrag(k, a)), sum = v.reduce((s, x) => s + x, 0);
-    const W = 640, H = liten ? 70 : 120, topp = 18, venstre = 0, sumB = 130;
+    const W = 640, H = 120, topp = 18, venstre = 0, sumB = 130;
     const hoy = Math.max(0, ...v), lav = Math.min(0, ...v);
-    const svg = lag("svg", { class: "bidrag-soyler" + (liten ? " liten" : ""), viewBox: `0 0 ${W} ${H + 22}` });
+    const svg = lag("svg", { class: "bidrag-soyler", viewBox: `0 0 ${W} ${H + 22}` });
     const b = (W - sumB - venstre) / v.length;
     const sy = x => topp + (hoy - x) / (hoy - lav) * (H - topp);
     const y0 = sy(0);
@@ -105,7 +56,7 @@ window.TUR = (() => {
     });
     svg.appendChild(lag("line", { class: "null", x1: 0, x2: W - sumB + 4, y1: y0, y2: y0 }));
     svg.appendChild(lag("text", { class: "sum-etikett", x: W, y: topp + 4, "text-anchor": "end" }, "Sum tolv"));
-    svg.appendChild(lag("text", { class: "sum-tall", x: W, y: topp + (liten ? 30 : 34), "text-anchor": "end" }, kr(sum)));
+    svg.appendChild(lag("text", { class: "sum-tall", x: W, y: topp + 34, "text-anchor": "end" }, kr(sum)));
     return svg;
   }
 
@@ -178,20 +129,12 @@ window.TUR = (() => {
         return kort(kortTittel("Lappene"), l);
       },
       notat: ["Ett sted å endre en forutsetning. Alt annet følger."] },
-    ...(ALT === "b" ? [{ akt: 2, dyp: true, kort40: true, tittel: "Konserter: hva én konsert gir", tekst: "Forutsetningene møtes i Konserter, én rad per konsert. Billetter inn, pakke, publikumsutgift og leie ut. Det som er igjen, er bidraget.",
+    { akt: 2, dyp: true, kort40: true, tittel: "Konserter: hva én konsert gir", tekst: "Forutsetningene møtes i Konserter, én rad per konsert. Billetter inn, pakke, publikumsutgift og leie ut. Det som er igjen, er bidraget.",
       kart: { fokus: ["salg", "pakke", "avtale_c", "konserter"], hoved: ["konserter"] },
       kort: () => kort(kortTittel("Konsert 6, Vesperhagen, i C"), regnestykke(),
         kortTittel("Bidrag fra alle tolv konsertene i C"), bidragSoyler("C"),
-        liten("Summen er det sesongen gir før vi ser på når pengene kommer. Neste steg legger betalingene i riktig måned.")),
-      notat: ["Konsert 6 fordi den er størst: 480 vil kjøpe, men C har 450 plasser.", "Samme formler for alle tolv og for A og B. B har sesongleie i stedet for leie per konsert.", "Konsert 1, 2, 7 og 11 går i minus: få billetter, men pakken koster det samme."] }] : []),
-    ...(ALT === "c" ? [{ akt: 2, dyp: true, tittel: "Konserter: én rad per konsert", tekst: "Forutsetningene møtes i Konserter. Billetter er det minste av etterspørselen og plassene. Inn er oppgjøret, ut er pakken, publikumsutgiften og leien.",
-      kart: { fokus: ["salg", "pakke", "avtale_a", "avtale_b", "avtale_c", "konserter"], hoved: ["konserter"] },
-      kort: LAPP.konserter.kort,
-      notat: ["Samme kort som på tavla.", "Rødt: salen er full."] }] : []),
-    { akt: 2, dyp: true, kort40: true, tittel: "Modellen: fra tolv konserter til to tall", tekst: "Konserter regner hver konsert. Kontantstrøm legger betalingene i riktig måned. Til slutt blir det to tall per sal: nåverdi og behov.",
-      kart: { fokus: ["konserter", "kontantstrom", "nv", "behov"], hoved: [] },
-      kort: modellflyt,
-      notat: ["Vis kjeden med C som eksempel: konsertene, så måned for måned, så de to tallene.", "Nåverdi sier hvor mye Maja tjener. Behov sier hvor mye hun ligger ute med på det verste.", "Samme formler for A og B."] },
+        liten("Summen er det sesongen gir. Neste steg: når pengene kommer.")),
+      notat: ["Konsert 6 fordi den er størst: 480 vil kjøpe, men C har 450 plasser.", "Samme formler for alle tolv og for A og B. B har sesongleie i stedet for leie per konsert.", "Konsert 1, 2, 7 og 11 går i minus: få billetter, men pakken koster det samme."] },
     { akt: 2, dyp: true, kort40: true, tittel: "Kontantstrøm: måned for måned", tekst: "Betalingene fra alle tolv konsertene legges i riktig måned. Saldoen er summen så langt.",
       kart: { fokus: ["konserter", "avtale_b", "finans", "kontantstrom"], hoved: ["kontantstrom"] },
       kort: () => LAPP.kontantstrom.kort(true),

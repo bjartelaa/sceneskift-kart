@@ -126,7 +126,7 @@ window.DETALJER = (() => {
     const sist = S.A.length - 1;
     const ender = ["A", "B", "C"].map(a => ({ a, y: sy(S[a][sist]) + 5 })).sort((p, q) => p.y - q.y);
     for (let k = 1; k < ender.length; k++) ender[k].y = Math.max(ender[k].y, ender[k - 1].y + (bred ? 22 : 16));
-    for (const e of ender) s.appendChild(lag("text", { class: "merke", x: sx(sist) + 10, y: e.y }, e.a));
+    for (const e of ender) s.appendChild(lag("text", { class: "merke merke-" + e.a.toLowerCase(), x: sx(sist) + 10, y: e.y }, e.a));
     const minB = Math.min(...S.B);
     s.appendChild(lag("circle", { class: "bunn", cx: sx(S.B.indexOf(minB)), cy: sy(minB), r: 5 }));
     return s;

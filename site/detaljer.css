@@ -33,6 +33,13 @@
 .tk-saldo .linje-a { stroke-dasharray: 2 5; stroke-linecap: round; }
 .tk-saldo .linje-c { stroke-dasharray: 9 5; }
 .tk-saldo .linje-b { stroke: var(--minus); stroke-width: 3.2; }
+/* Saldolinjene i salens farge som i Konsertplan (7.12.2026). Strekene beholdes, så linjene skilles også uten farge */
+.tk-saldo .linje-a { stroke: var(--sal-a); stroke-width: 3; }
+.tk-saldo .linje-b { stroke: var(--sal-b); stroke-width: 3.2; }
+.tk-saldo .linje-c { stroke: var(--sal-c); stroke-width: 3; }
+.tk-saldo .merke-a { fill: var(--sal-a); }
+.tk-saldo .merke-b { fill: var(--sal-b); }
+.tk-saldo .merke-c { fill: var(--sal-c); }
 .tk-saldo .merke { font-family: "Marker", cursive; font-size: 15px; fill: var(--blekk); }
 .tk-saldo .bunn { fill: var(--minus); }
 .tk-tabell.tett { font-size: 15px; }
@@ -85,6 +92,7 @@
 .tk-saldo.bred .merke { font-size: 22px; }
 .tk-saldo.bred path { stroke-width: 3; }
 .tk-saldo.bred .linje-b { stroke-width: 4.2; }
+.tk-saldo.bred .linje-a, .tk-saldo.bred .linje-c { stroke-width: 4; }
 .tk-saldo.bred .bunn { r: 7px; }
 .tk-stablet .tk-tabell.tett { font-size: 17px; }
 .tk-stablet .tk-tabell.tett th, .tk-stablet .tk-tabell.tett td { padding: 3px 10px; }
