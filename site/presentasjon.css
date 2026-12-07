@@ -620,3 +620,20 @@ body:not(.vis-forklaring) .tur .tk-liten { display: none !important; }
 .bl-nk { min-width: 300px; }
 .bl-nk-verdi { margin: 2px 0 0; font-size: 34px; font-weight: 800; font-stretch: 88%; line-height: 1; font-variant-numeric: tabular-nums; }
 .bl-nk-merk { margin: 0; font-size: 15px; color: var(--blekk-svak); }
+
+/* Alternativer for overgangen til modellen (7.12, ?alt=a, b og c i tur.js) */
+.bidrag-soyler { display: block; width: 100%; height: auto; margin: 4px 0 6px; }
+.bidrag-soyler rect.pos { fill: var(--gronn); }
+.bidrag-soyler rect.neg { fill: var(--minus); }
+.bidrag-soyler rect.merket { stroke: var(--blekk); stroke-width: 3; }
+.bidrag-soyler .null { stroke: var(--blekk); stroke-opacity: .35; }
+.bidrag-soyler text { font-size: 15px; fill: var(--blekk-svak); }
+.bidrag-soyler text.merket { fill: var(--blekk); font-weight: 800; }
+.bidrag-soyler .sum-etikett { font-size: 15px; font-weight: 700; }
+.bidrag-soyler .sum-tall { font-size: 24px; font-weight: 800; fill: var(--blekk); font-variant-numeric: tabular-nums; }
+.bidrag-soyler.liten .sum-tall { font-size: 22px; }
+.mf-regn { margin: 6px 0 2px; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tur.dyp .mf-alt-a .mf-hva { font-size: 17px; }
+.tur.dyp .mf-alt-a .mf-lapp { font-size: 26px; }
+.tur.dyp .mf-alt-a > .mf-steg + .mf-steg, .tur.dyp .mf-alt-a > .mf-steg + .mf-to { margin-top: 18px; }
+.tur.dyp .mf-alt-a .mf-tall { font-size: 28px; }
