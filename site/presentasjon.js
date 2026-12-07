@@ -354,7 +354,7 @@
       blNokkel.hidden = !m;
       if (!m) return;
       const del = (etikett, v) => { const d = html("div", "bl-nk"); d.append(html("p", "bl-etikett", etikett), html("p", "bl-nk-verdi", pst1(v))); return d; };
-      blNokkel.replaceChildren(del("IRR per måned", m.irr), del("ROE", m.roe),
+      blNokkel.replaceChildren(del("IRR per måned", m.irr), del("ROE for sesongen", m.roe),
         html("p", "bl-nk-merk", `Utenfor caset. Kapital: startkapitalen på ${kr(NT.kapital)}`));
     }
     function tell(fra, til) {
