@@ -288,7 +288,7 @@
     sil.appendChild(html("div"));
     // Tilbakemelding nr 43: salens navn i kolonnetittelen, ikke bare bokstaven
     for (const h of handlinger) {
-      const hode = html("div", "sil-hode sal-" + (h.id === "avstå" ? "avsta" : h.id.toLowerCase()));
+      const hode = html("div", "sil-hode");
       if (h.id === "avstå") hode.append(html("span", "sil-bokstav", "Avstå"));
       else hode.append(html("span", "sil-bokstav", h.id), html("span", "sil-salnavn", navn[h.id].replace(/^.: /, "")));
       sil.appendChild(hode);
@@ -325,6 +325,7 @@
       fig.querySelector("img").src = salbilde;
       fig.querySelector("img").alt = "Salen i " + navn[vinner.id].slice(3);
       fig.querySelector("figcaption").textContent = navn[vinner.id];
+      fig.style.setProperty("--c", `var(--sal-${vinner.id.toLowerCase()})`); // strek i salens farge under rammen (7.12.2026)
     } else fig.hidden = true;
     if (vinner.id !== tall.regel1) console.warn("Silen og Resultater!J26 er uenige:", vinner.id, tall.regel1);
   }
