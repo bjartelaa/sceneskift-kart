@@ -178,12 +178,13 @@ window.DETALJER = (() => {
           tur ? "" : linjer([[nb(D.raa.rader), `rader, består av ${nb(D.raa.ordrer)} ordrer og ${D.raa.refusjoner} refusjoner`]]),
           side(kort(kortTittel("Fra rader til betalte billetter"),
             linjer([
-              // Veien starter i alle radene i fila (nr 55). Refusjonene står med negativt antall,
-              // så de er alt trukket fra i summen og skal ikke trekkes fra en gang til
-              [nb(V.ordrer[1] + V.refusjoner[1]), `billetter i alle ${nb(D.raa.rader)} radene, før rensing`],
-              ["(" + nb(V.refusjoner[1]) + ")", `refundert (${V.refusjoner[0]} rader), allerede trukket fra over`, "inkl"],
+              // Veien starter i alle radene i fila, med antallet uten fortegn (nr 55, 7.12.2026): 3 577 i ordrene
+              // og 72 i refusjonene. Refusjonene må da ut to ganger: selve refusjonsradene og billettene i ordrene de gjelder
+              [nb(V.ordrer[1] - V.refusjoner[1]), `billetter i alle radene (${nb(D.raa.rader)} rader)`],
               ut(V.avbrutt, "avbrutte betalinger"),
               ut(V.duplikater, "ført to ganger"),
+              ["- " + nb(Math.abs(V.refusjoner[1])), `refusjonene (${V.refusjoner[0]} rader)`, "minus"],
+              ["- " + nb(Math.abs(V.refusjoner[1])), "de samme billettene i ordrene de gjelder", "minus"],
               ut(V.fri, "fribilletter fra arrangøren"),
               ["= " + nb(V.betalte[1]), "betalte billetter, netto: de som ga inntekt", "sum"],
             ])),
