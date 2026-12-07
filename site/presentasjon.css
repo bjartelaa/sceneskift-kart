@@ -514,7 +514,9 @@ body:not(.vis-forklaring) .tur .tk-liten { display: none !important; }
   color: var(--blekk);
   transition: transform .2s ease-in, color .2s;
 }
-.stempel.sal-a { color: #2e6bd9; }
+.stempel.sal-a { color: var(--sal-a); }
+.stempel.sal-b { color: var(--sal-b); }
+.stempel.sal-c { color: var(--sal-c); }
 .stempel.snur { transform: rotateY(90deg) scale(1.2); }
 .billetter.blandet .stempel.sal-a { animation: stempel-inn .35s ease-out; }
 @keyframes stempel-inn { from { transform: rotateY(90deg) scale(1.2); } }
@@ -643,3 +645,13 @@ body:not(.vis-forklaring) .tur .tk-liten { display: none !important; }
 .bidrag-soyler text.merket { fill: var(--blekk); font-weight: 800; }
 .bidrag-soyler .sum-etikett { font-size: 15px; font-weight: 700; }
 .bidrag-soyler .sum-tall { font-size: 24px; font-weight: 800; fill: var(--blekk); font-variant-numeric: tabular-nums; }
+
+/* Usikkerheten og Rådet: salens farge som strek ved navnet, som i Konsertplan (7.12.2026) */
+.diagram .salstrek.sal-a { fill: var(--sal-a); }
+.diagram .salstrek.sal-b { fill: var(--sal-b); }
+.diagram .salstrek.sal-c { fill: var(--sal-c); }
+.sil-hode .sil-bokstav { display: inline-block; padding: 0 12px 4px; border-bottom: 6px solid var(--c, transparent); }
+.sil-hode.sal-a { --c: var(--sal-a); }
+.sil-hode.sal-b { --c: var(--sal-b); }
+.sil-hode.sal-c { --c: var(--sal-c); }
+.sil-hode.sal-avsta { --c: var(--sal-avsta); }

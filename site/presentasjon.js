@@ -215,7 +215,9 @@
     const deler = {};
     for (const a of ["A", "B", "C"]) {
       const y = radY(a);
-      svg.appendChild(lag("text", { class: "merke-liten", x: NV.x1, y: y - 34 }, navn[a]));
+      // Strek i salens farge foran navnet, som i Konsertplan (7.12.2026)
+      svg.appendChild(lag("rect", { class: "salstrek sal-" + a.toLowerCase(), x: NV.x1, y: y - 58, width: 8, height: 30 }));
+      svg.appendChild(lag("text", { class: "merke-liten", x: NV.x1 + 18, y: y - 34 }, navn[a]));
       const nvSoyle = lag("rect", { class: "soyle", y: y - 16, height: 32 });
       const bhSoyle = lag("rect", { class: "soyle", y: y - 16, height: 32, x: bx(0) });
       const nvTekst = lag("text", { class: "verdi", y: y + 7 });
@@ -286,7 +288,7 @@
     sil.appendChild(html("div"));
     // Tilbakemelding nr 43: salens navn i kolonnetittelen, ikke bare bokstaven
     for (const h of handlinger) {
-      const hode = html("div", "sil-hode");
+      const hode = html("div", "sil-hode sal-" + (h.id === "avstå" ? "avsta" : h.id.toLowerCase()));
       if (h.id === "avstå") hode.append(html("span", "sil-bokstav", "Avstå"));
       else hode.append(html("span", "sil-bokstav", h.id), html("span", "sil-salnavn", navn[h.id].replace(/^.: /, "")));
       sil.appendChild(hode);
@@ -372,7 +374,7 @@
     }
     function stemple(b, sal) {
       b.stempel.textContent = sal;
-      b.stempel.classList.toggle("sal-a", sal === "A");
+      for (const x of ["A", "B", "C"]) b.stempel.classList.toggle("sal-" + x.toLowerCase(), sal === x);
     }
     function vis(i, umiddelbart) {
       tidtakere.forEach(clearTimeout);
