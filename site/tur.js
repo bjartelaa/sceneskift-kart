@@ -170,7 +170,7 @@ window.TUR = (() => {
       notat: ["Ordrefila er urørt: én rad er én transaksjon, ikke én billett.", "Fargene viser radene som skal ut eller trekkes fra. Neste side viser hvordan.", "Radnummeret er raden i arket Rå_ordrer. Rad 1 er overskriftene.", "Duplikatene er identiske rader med samme transaksjonsnummer, alle på konsert 8."] },
     { akt: 0, dyp: true, tittel: "Fra billetter i ordrene til betalte billetter", tekst: "Etter rensingen trekker vi fra refusjoner og fribilletter. Det som står igjen, er billettene som ga inntekt.",
       kart: { fokus: ["ordrer_renset"], hoved: ["ordrer_renset"] },
-      kort: LAPP.raa_ordrer.kort,
+      kort: () => LAPP.raa_ordrer.kort(true),
       notat: ["Antall sier hvor mange billetter. Refusjoner har negativt antall og viser til ordren de gjelder.", "Refusjoner og fribilletter blir liggende i dataene. De trekkes fra når vi teller, de slettes ikke."] },
     { akt: 0, dyp: true, tittel: "Avstemming: ordrer mot oppgjør", tekst: "Betalte billetter fra ordrene sammenlignes med oppgjøret, konsert for konsert.",
       kart: { fokus: ["ordrer_renset", "oppgjor", "avstemming"], hoved: ["avstemming"] },

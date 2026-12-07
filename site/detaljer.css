@@ -8,6 +8,8 @@
 .tk-linje.minus b { color: var(--minus); }
 .tk-linje.pluss b { color: var(--gronn); }
 .tk-linje.sum b { border-top: 2px solid var(--blekk); }
+.tk-linje.inkl b { color: var(--blekk-svak); font-weight: 600; }
+.tk-linje.inkl span { font-style: italic; }
 .tk-tabell { width: 100%; border-collapse: collapse; font-size: 18px; font-variant-numeric: tabular-nums; }
 .tk-tabell th, .tk-tabell td { padding: 6px 4px; border-top: 1px solid var(--strek); text-align: right; }
 .tk-tabell th:first-child { text-align: left; font-weight: 400; color: var(--blekk-svak); }
