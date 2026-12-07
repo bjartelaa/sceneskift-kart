@@ -47,6 +47,15 @@
 .tk-tabell tr.merket th, .tk-tabell tr.merket td { background: rgba(242,190,34,.25); }
 .tk-tabell tr.avvik th, .tk-tabell tr.avvik td { background: rgba(179,38,62,.08); }
 .tk-tabell tr.avbrutt td, .tk-tabell tr.avbrutt th { color: var(--minus); text-decoration: line-through; }
+/* Utdraget av ordrefila på 2.3 (tilbakemelding nr 54, 7.12.2026) */
+.tk-tabell.raa-utdrag tr.u-avbrutt td, .tk-tabell.raa-utdrag tr.u-avbrutt th { background: rgba(179,38,62,.13); }
+.tk-tabell.raa-utdrag tr.u-dup td, .tk-tabell.raa-utdrag tr.u-dup th { background: rgba(238,122,44,.18); }
+.tk-tabell.raa-utdrag tr.u-refusjon td, .tk-tabell.raa-utdrag tr.u-refusjon th,
+.tk-tabell.raa-utdrag tr.u-refundert td, .tk-tabell.raa-utdrag tr.u-refundert th { background: rgba(110,72,170,.13); }
+.tk-tabell.raa-utdrag tr.u-fri td, .tk-tabell.raa-utdrag tr.u-fri th { background: rgba(46,107,217,.13); }
+.tk-tabell.raa-utdrag tr.u-hull td, .tk-tabell.raa-utdrag tr.u-hull th { color: var(--dempet, #888); font-style: italic; border: 0; padding-top: 0; padding-bottom: 0; }
+.tk-tabell.raa-utdrag td { white-space: nowrap; }
+.tk-tabell.raa-utdrag td:last-child { font-weight: 600; }
 .tk-tabell tr.graa td, .tk-tabell tr.graa th, .tk-tabell td.graa { color: var(--blekk-svak); opacity: .7; }
 .tk-tabell td.begrunnelse { text-align: left; font-size: 12.5px; line-height: 1.3; color: var(--blekk-svak); max-width: 420px; }
 .tk-tabell td.svak { color: var(--blekk-svak); font-size: 13px; }

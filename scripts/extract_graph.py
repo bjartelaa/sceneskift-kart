@@ -179,6 +179,33 @@ def billettvei(rader):
     }
 
 
+def utdrag(rader):
+    """Et grovt utdrag av ordrefila til turen (2.3, 7.12.2026): de første radene, og ett eksempel på hver
+    rad som må renses eller trekkes fra (avbrutt, ført to ganger, refusjon med ordren den gjelder, fribillett).
+    Radnummeret er raden i arket Rå_ordrer (rad 1 er overskriftene), så hullene mellom radene synes."""
+    from collections import Counter
+    teller = Counter(r[0] for r in rader)
+    ref = next(i for i, r in enumerate(rader) if r[3] == "Refusjon")
+    refundert = next(i for i, r in enumerate(rader) if r[0] == rader[ref][4])
+    dup = rader[-1][0] if teller[rader[-1][0]] > 1 else next(k for k, v in teller.items() if v > 1)
+    valgt = set(range(6)) | {ref, refundert, len(rader) - 1}
+    valgt.add(next(i for i, r in enumerate(rader) if r[6] == "Fribillett"))
+    valgt |= {i for i, r in enumerate(rader) if r[0] == dup}
+
+    def slag(i, r):
+        if r[5] == "Avbrutt":
+            return "avbrutt"
+        if teller[r[0]] > 1:
+            return "dup"
+        if r[3] == "Refusjon":
+            return "refusjon"
+        if r[6] == "Fribillett":
+            return "fri"
+        return "refundert" if i == refundert else ""
+    return [[i + 2, slag(i, r), r[0], str(r[1])[:16], r[2], r[3], r[4] or "", r[5], r[6], r[8], r[10]]
+            for i, r in enumerate(rader) if i in valgt]
+
+
 def les_detaljer(wv):
     """Detaljer til turen: rådata, rensing, avstemming, scenarioer, kontantstrøm, regler og kontroller."""
     from collections import Counter
@@ -196,6 +223,7 @@ def les_detaljer(wv):
             "avbrutt": sum(1 for r in rader if r[5] == "Avbrutt"),
             "kanal": dict(Counter(r[7] for r in rader)),
             "eksempel": [[r[0], str(r[1])[:16], r[2], r[3], r[5], r[6], r[8], r[10]] for r in rader[:6]],
+            "utdrag": utdrag(rader),
         },
         "billettvei": billettvei(rader),
         "avbrutte": [[r[0], r[2], r[6], r[8], r[10], tid(r[1])] for r in rader if r[5] == "Avbrutt"],

@@ -4,7 +4,7 @@
 // På de dype stegene blir kortet til venstre bredt og kartet smalt, så tabellene får plass.
 // Forutsetninger, Modellen, Kontantstrøm og Resultat (kort40) har forklaringen på 40 % av bredden og kartet på resten (tilbakemelding nr 27, 32 og 33).
 window.TUR = (() => {
-  const { G, D, node, verdi, nb, kr, pst, rammeKr, html, kortTittel, liten, linjer, kort, LAPP } = window.DETALJER;
+  const { G, D, node, verdi, nb, kr, pst, rammeKr, html, kortTittel, liten, linjer, kort, tabell, LAPP } = window.DETALJER;
   const ramme = document.getElementById("tur-kart");
   if (!ramme) return null;
   const lysbilde = ramme.closest(".lysbilde");
@@ -16,6 +16,27 @@ window.TUR = (() => {
 
   const DATA = ["raa_ordrer", "raa_oppgjor", "ordrer_renset", "oppgjor", "avstemming"];
   const FORUTSETNINGER = ["scenario", "grunnlag", "salg", "pakke", "avtale_a", "avtale_b", "avtale_c", "finans"];
+
+  // Rå_ordrer (2.3): et grovt utdrag av ordrefila slik den kom fra Flytbillett. Ett eksempel på hver rad
+  // som må renses eller trekkes fra, farget etter hva den er. Hvordan vi gjør det, står på 2.4.
+  // Erstattet listen over de 21 radene som tas ut (tilbakemelding nr 54, 7.12.2026)
+  function raaUtdrag() {
+    const merk = r => ({
+      avbrutt: "avbrutt", dup: "ført to ganger", fri: "fribillett",
+      refusjon: `refusjon av ${r[6].replace("FB-26-", "")}`, refundert: "refundert senere",
+    })[r[1]] || "";
+    const rader = [["Rad", "Transaksjon", "Dato", "Konsert", "Type", "Status", "Antall", "Beløp", "Merk"]];
+    let forrige = 1;   // rad 1 i arket er overskriftene
+    for (const r of D.raa.utdrag) {
+      if (r[0] > forrige + 1) rader.push({ cls: "u-hull", celler: ["⋮", `${nb(r[0] - forrige - 1)} rader`, "", "", "", "", "", "", ""] });
+      rader.push({ cls: r[1] ? "u-" + r[1] : "", celler: [String(r[0]), r[2], r[3].slice(0, 10).split("-").reverse().join("."), r[4], r[5], r[7], String(r[9]), nb(r[10]), merk(r)] });
+      forrige = r[0];
+    }
+    const V = D.billettvei;
+    return kort(kortTittel("Utdrag av ordrefila, slik den kom"), tabell(rader, "tett raa-utdrag"),
+      linjer([[nb(D.raa.rader), `rader i fila: ${nb(D.raa.ordrer)} ordrer og ${D.raa.refusjoner} refusjoner. I fila ligger ${V.avbrutt[0]} avbrutte, ${V.duplikater[0]} ført to ganger og ${V.fri[0]} fribilletter.`]]),
+      liten("Neste side viser hvordan vi renser og finner de betalte billettene."));
+  }
 
   // Konserter (2.7): én konsert regnet ut og bidraget fra alle tolv, med C som eksempel.
   // Erstattet kjeden «fra tolv konserter til to tall» 7.12.2026 (gruppa valgte alternativ B)
@@ -143,12 +164,12 @@ window.TUR = (() => {
         [`${D.avstemming.rader.filter(r => r[15] === "Stemmer").length} av ${D.avstemming.rader.length}`, "Avstemming: konserter som stemmer"],
       ])),
       notat: ["Rådataene ligger urørt. Alt annet bygger på dem.", "Vi går gjennom lappene én for én."] },
-    { akt: 0, dyp: true, tittel: "Rensingen: 21 rader tas ut", tekst: "Power Query fjerner betalinger som ble avbrutt og rader som er ført to ganger. Refusjonene blir med.",
-      kart: { fokus: ["raa_ordrer", "ordrer_renset"], hoved: ["ordrer_renset"] },
-      kort: LAPP.ordrer_renset.kort,
-      notat: ["Ordrefila er urørt: én rad er én transaksjon, ikke én billett.", "Avbrutte betalinger ga ingen penger, så de skal ikke telles.", "Duplikatene er identiske rader med samme transaksjonsnummer. Med dem ville konsert 8 hatt 14 billetter for mye."] },
+    { akt: 0, dyp: true, tittel: "Rå_ordrer: fila slik den kom", tekst: "Ordrefila fra Flytbillett ligger urørt i arbeidsboka. Avbrutte betalinger, doble rader, refusjoner og fribilletter står sammen med de vanlige ordrene, så den må renses før vi kan telle.",
+      kart: { fokus: ["raa_ordrer"], hoved: ["raa_ordrer"] },
+      kort: raaUtdrag,
+      notat: ["Ordrefila er urørt: én rad er én transaksjon, ikke én billett.", "Fargene viser radene som skal ut eller trekkes fra. Neste side viser hvordan.", "Radnummeret er raden i arket Rå_ordrer. Rad 1 er overskriftene.", "Duplikatene er identiske rader med samme transaksjonsnummer, alle på konsert 8."] },
     { akt: 0, dyp: true, tittel: "Fra billetter i ordrene til betalte billetter", tekst: "Etter rensingen trekker vi fra refusjoner og fribilletter. Det som står igjen, er billettene som ga inntekt.",
-      kart: { fokus: ["raa_ordrer", "ordrer_renset"], hoved: ["ordrer_renset"] },
+      kart: { fokus: ["ordrer_renset"], hoved: ["ordrer_renset"] },
       kort: LAPP.raa_ordrer.kort,
       notat: ["Antall sier hvor mange billetter. Refusjoner har negativt antall og viser til ordren de gjelder.", "Refusjoner og fribilletter blir liggende i dataene. De trekkes fra når vi teller, de slettes ikke."] },
     { akt: 0, dyp: true, tittel: "Avstemming: ordrer mot oppgjør", tekst: "Betalte billetter fra ordrene sammenlignes med oppgjøret, konsert for konsert.",
