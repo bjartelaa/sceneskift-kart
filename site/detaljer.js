@@ -398,6 +398,6 @@ window.DETALJER = (() => {
     },
   };
 
-  return { G, D, node, verdi, nb, kr, pst, fortegn, rammeKr, html, lag, kortTittel, liten, linjer, tabell, kort,
+  return { G, D, node, verdi, nb, kr, pst, fortegn, rammeKr, html, lag, kortTittel, liten, linjer, tabell, kort, artister,
     billettStolpe, billettForklaring, saldoFigur, LAPP };
 })();

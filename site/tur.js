@@ -39,9 +39,10 @@ window.TUR = (() => {
       ["= " + kr(bidrag(k6, "C")), "bidrag fra konsert 6", "sum"],
     ]);
   }
-  // Bidraget fra hver av de tolv konsertene som søyler, konsert 6 uthevet, summen til høyre
+  // Bidraget fra hver av de tolv konsertene som søyler, konsert 6 uthevet, summen til høyre.
+  // Hold over (eller trykk på) en søyle for å se tallene for konserten (7.12.2026)
   function bidragSoyler(a) {
-    const { lag } = window.DETALJER;
+    const { lag, artister, fortegn } = window.DETALJER;
     const v = K.map(k => bidrag(k, a)), sum = v.reduce((s, x) => s + x, 0);
     const W = 640, H = 120, topp = 18, venstre = 0, sumB = 130;
     const hoy = Math.max(0, ...v), lav = Math.min(0, ...v);
@@ -49,14 +50,56 @@ window.TUR = (() => {
     const b = (W - sumB - venstre) / v.length;
     const sy = x => topp + (hoy - x) / (hoy - lav) * (H - topp);
     const y0 = sy(0);
-    v.forEach((x, i) => {
+    const soyler = v.map((x, i) => {
       const k6Merket = K[i] === k6;
-      svg.appendChild(lag("rect", { class: (x < 0 ? "neg" : "pos") + (k6Merket ? " merket" : ""), x: venstre + i * b + 4, width: b - 8, y: Math.min(sy(x), y0), height: Math.max(1, Math.abs(sy(x) - y0)) }));
-      svg.appendChild(lag("text", { x: venstre + i * b + b / 2, y: H + 18, "text-anchor": "middle", class: k6Merket ? "merket" : "" }, String(i + 1)));
+      const g = lag("g", { class: "soyle-g", tabindex: 0, role: "button", "aria-label": `Konsert ${i + 1}, ${artister[i]}: ${kr(x)}` });
+      g.append(
+        lag("rect", { class: "treff", x: venstre + i * b, width: b, y: 0, height: H + 22 }),
+        lag("rect", { class: (x < 0 ? "neg" : "pos") + (k6Merket ? " merket" : ""), x: venstre + i * b + 4, width: b - 8, y: Math.min(sy(x), y0), height: Math.max(1, Math.abs(sy(x) - y0)) }),
+        lag("text", { x: venstre + i * b + b / 2, y: H + 18, "text-anchor": "middle", class: k6Merket ? "merket" : "" }, String(i + 1)));
+      svg.appendChild(g);
+      return g;
     });
     svg.appendChild(lag("line", { class: "null", x1: 0, x2: W - sumB + 4, y1: y0, y2: y0 }));
     svg.appendChild(lag("text", { class: "sum-etikett", x: W, y: topp + 4, "text-anchor": "end" }, "Sum tolv"));
     svg.appendChild(lag("text", { class: "sum-tall", x: W, y: topp + 34, "text-anchor": "end" }, kr(sum)));
+
+    // Tallene for én konsert i en lapp over søylen
+    const TB = 300, TH = 176;
+    const tips = lag("g", { class: "bidrag-tips" });
+    const boks = lag("rect", { width: TB, height: TH });
+    const linjeY = [30, 62, 88, 114, 140, 166];
+    const t = linjeY.map((y, j) => lag("text", { x: 16, y, class: j === 0 ? "navn" : j === 5 ? "sum" : "" }));
+    const tv = linjeY.slice(1).map(y => lag("text", { x: TB - 16, y, "text-anchor": "end" }));
+    tips.append(boks, ...t, ...tv);
+    svg.appendChild(tips);
+    let festet = null;
+    function vis(i) {
+      soyler.forEach((g, j) => g.classList.toggle("aktiv", j === i));
+      if (i == null) { tips.classList.remove("synlig"); return; }
+      const k = K[i], leie = a === "A" ? k.leie_A : a === "C" ? k.leie_C : 0;
+      const rader = [
+        [`${k["billetter_" + a]} billetter`, ""],
+        ["Billettoppgjør", fortegn(k["oppgjor_" + a])],
+        ["Pakke", fortegn(-(k.pakke1 + k.pakke2))],
+        ["Publikum og leie", fortegn(-(k["publikum_" + a] + leie))],
+        ["Bidrag", kr(v[i])],
+      ];
+      t[0].textContent = `${i + 1}. ${artister[i]}`;
+      rader.forEach(([etikett, verdi], j) => { t[j + 1].textContent = etikett; tv[j].textContent = verdi; });
+      tv[4].classList.toggle("minus", v[i] < 0);
+      // Over søylene, sentrert på søylen, innenfor bredden
+      const x = Math.max(0, Math.min(W - TB, venstre + i * b + b / 2 - TB / 2));
+      tips.setAttribute("transform", `translate(${x}, ${-TH - 8})`);
+      tips.classList.add("synlig");
+    }
+    soyler.forEach((g, i) => {
+      g.addEventListener("mouseenter", () => vis(i));
+      g.addEventListener("mouseleave", () => vis(festet));
+      g.addEventListener("focus", () => vis(i));
+      g.addEventListener("blur", () => vis(festet));
+      g.addEventListener("click", e => { e.stopPropagation(); festet = festet === i ? null : i; vis(festet ?? i); });
+    });
     return svg;
   }
 
