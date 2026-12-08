@@ -167,20 +167,24 @@ window.DETALJER = (() => {
       gjort: ["Ordreeksporten fra Flytbillett lastet inn med Power Query, slik den kom.",
         "Én rad er én transaksjon, ikke én billett. Antall sier hvor mange billetter.",
         "Refusjoner har negativt antall og viser til ordren de gjelder."],
-      kort: () => {
+      // tur = true på 2.4: uten linja om rader og ordrer, den står på 2.3 (tilbakemelding nr 55, 7.12.2026)
+      kort: (tur) => {
         const rader = [["Transaksjon", "Tidspunkt", "Konsert", "Type", "Status", "Billettype", "Antall", "Beløp"],
           ...D.raa.eksempel.map(r => ({ cls: r[4] === "Avbrutt" ? "avbrutt" : "", celler: [r[0], r[1], r[2], r[3], r[4], r[5], String(r[6]), nb(r[7])] }))];
         const bt = D.billettyper.sum.slice(1, 5);
         const V = D.billettvei, kanal = KANAL.map(([k]) => V.kanal[k] || 0);
         const ut = (led, tekst) => ["- " + nb(Math.abs(led[1])), `${tekst} (${led[0]} rader)`, "minus"];
         return kort(kortTittel("De første radene"), tabell(rader, "tett"),
-          linjer([[nb(D.raa.rader), `rader, består av ${nb(D.raa.ordrer)} ordrer og ${D.raa.refusjoner} refusjoner`]]),
+          tur ? "" : linjer([[nb(D.raa.rader), `rader, består av ${nb(D.raa.ordrer)} ordrer og ${D.raa.refusjoner} refusjoner`]]),
           side(kort(kortTittel("Fra rader til betalte billetter"),
             linjer([
-              [nb(V.ordrer[1]), `billetter i de ${nb(V.ordrer[0])} ordrene`],
+              // Veien starter i alle radene i fila, med antallet uten fortegn (nr 55, 7.12.2026): 3 577 i ordrene
+              // og 72 i refusjonene. Refusjonene må da ut to ganger: selve refusjonsradene og billettene i ordrene de gjelder
+              [nb(V.ordrer[1] - V.refusjoner[1]), `billetter i alle radene (${nb(D.raa.rader)} rader)`],
               ut(V.avbrutt, "avbrutte betalinger"),
               ut(V.duplikater, "ført to ganger"),
-              ut(V.refusjoner, "refundert"),
+              ["- " + nb(Math.abs(V.refusjoner[1])), `refusjonene (${V.refusjoner[0]} rader)`, "minus"],
+              ["- " + nb(Math.abs(V.refusjoner[1])), "de samme billettene i ordrene de gjelder", "minus"],
               ut(V.fri, "fribilletter fra arrangøren"),
               ["= " + nb(V.betalte[1]), "betalte billetter, netto: de som ga inntekt", "sum"],
             ])),
